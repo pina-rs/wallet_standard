@@ -22,12 +22,12 @@ serde = { default-features = false, version = "^1" }
 serde-wasm-bindgen = { default-features = false, version = "^0.6" }
 serde_bytes = { default-features = false, version = "^0.11" }
 solana-commitment-config = { default-features = false, features = ["serde"], version = "^3" }
-solana-keypair = { default-features = false, version = "^3" }
+solana-keypair = { default-features = false, version = "^4" }
 solana-message = { default-features = false, features = ["serde"], version = ">=4.2.3, <4.5.0" }
 solana-program-error = { default-features = false, features = ["borsh", "serde"], version = "^3" }
 solana-pubkey = { default-features = false, features = ["bytemuck", "borsh", "serde"], version = ">=4.2.0, <4.5.0" }
 solana-signature = { default-features = false, features = ["bytemuck", "serde", "verify"], version = ">=3.4.1, <3.7.0" }
-solana-signer = { default-features = false, version = "^3" }
+solana-signer = { default-features = false, version = "^4" }
 solana-system-interface = { default-features = false, features = ["bincode", "serde"], version = ">=3.2.0, <3.4.0" }
 solana-transaction = { default-features = false, features = ["serde"], version = ">=4.1.4, <4.2.0" }
 solana-transaction-error = { default-features = false, features = ["serde"], version = "^3" }
