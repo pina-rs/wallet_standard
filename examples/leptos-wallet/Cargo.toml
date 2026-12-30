@@ -14,7 +14,7 @@ wallet_standard = { path = "../../crates/wallet_standard", features = ["browser"
 wallet_standard_browser = { path = "../../crates/wallet_standard_browser", features = ["solana"] }
 
 solana-message = ">=4.2.3, <4.5.0"
-solana-pubkey = ">=4.2.0, <4.3.0"
+solana-pubkey = ">=4.3.0, <4.5.0"
 
 console_error_panic_hook = "0.1"
 futures = "0.3"
