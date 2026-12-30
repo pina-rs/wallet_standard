@@ -9,6 +9,7 @@
 let
   llvm = pkgs.llvmPackages_21;
   custom = inputs.ifiokjr-nixpkgs.packages.${pkgs.stdenv.hostPlatform.system};
+  customMonochange = inputs.ifiokjr-nixpkgs-monochange.packages.${pkgs.stdenv.hostPlatform.system};
 in
 
 {
@@ -28,7 +29,7 @@ in
       curl
       custom.agave
       custom.mdt
-      custom.monochange
+      customMonochange.monochange
       dprint
       gcc
       git
