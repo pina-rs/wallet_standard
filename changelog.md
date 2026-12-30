@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0](https://github.com/pina-rs/wallet_standard/releases/tag/v0.8.0) (2026-12-30)
+
+Grouped release for `core`.
+
+### Breaking Changes
+
+#### Upgrade `solana-keypair` and `solana-signer` to 4
+
+_Packages:_ 🔴 _wallet_standard_, 🔴 _wallet_standard_browser_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #98](https://github.com/pina-rs/wallet_standard/pull/98)
+
+Upgrades `solana-keypair` and `solana-signer` from `^3` to `^4` to remove `curve25519-dalek` 4.1.3 (`RUSTSEC-2026-0620`). This is a breaking public API change for consumers enabling the `solana` feature:
+
+- `wallet_standard` publicly exposes `solana_signer::Signer` (re-exported via `wallet_standard::prelude::Signer`), `impl From<solana_signer::SignerError> for WalletError`, `impl WalletSolanaPubkey for solana_keypair::Keypair`, and `impl WalletSolanaSignMessage for solana_keypair::Keypair`.
+- `wallet_standard_browser` re-exports `wallet_standard::*` and `wallet_standard::prelude::*`, so it exposes the same upgraded `solana-signer` and `solana-keypair` 4 types when `solana` is enabled.
+
+Migration: update your direct `solana-signer` and `solana-keypair` dependencies to `4` so your types and trait implementations match the versions exposed by `wallet_standard` and `wallet_standard_browser`.
+
 ## [0.7.5](https://github.com/pina-rs/wallet_standard/releases/tag/v0.7.5) (2026-11-18)
 
 Grouped release for `core`.

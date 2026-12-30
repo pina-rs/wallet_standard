@@ -9,10 +9,10 @@ Add the crates to your `Cargo.toml`:
 ```toml
 [dependencies]
 # Core protocol traits (required)
-wallet_standard = "0.7.5"
+wallet_standard = "0.8.0"
 
 # Browser/WASM integration (only for wasm32 targets)
-wallet_standard_browser = "0.7.5"
+wallet_standard_browser = "0.8.0"
 ```
 
 <!-- {/install_deps} -->
