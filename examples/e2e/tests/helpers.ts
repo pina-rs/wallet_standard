@@ -46,8 +46,11 @@ export async function runWalletFlow(page: Page) {
 	});
 
 	await page.getByTestId("send-wallet").click();
+	// `finalized` is Solana's later, stronger commitment state after
+	// `confirmed`; Surfpool can advance straight to it before the poll observes
+	// `confirmed`, so accept either confirmation state.
 	await expect(page.getByTestId("send-wallet-status")).toContainText(
-		"confirmed",
+		/wallet broadcast: (?:confirmed|finalized): /,
 		{
 			timeout: CONFIRMATION_TIMEOUT_MS,
 		},
